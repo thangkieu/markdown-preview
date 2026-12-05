@@ -7,6 +7,8 @@ import { sliceToMarkdown } from './sliceToMarkdown'
 import { Outline } from './Outline'
 import { EmptyState } from './EmptyState'
 import { isRichHtml } from './isRichHtml'
+import { DocBar } from '../docs/DocBar'
+import { useDocuments } from '../docs/useDocuments'
 
 export function MarkdownEditor() {
   const editorRef = useRef<Editor | null>(null)
@@ -53,9 +55,11 @@ export function MarkdownEditor() {
     },
   })
   editorRef.current = editor
+  const { docs, currentId, openDoc, newDoc, removeDoc } = useDocuments(editor)
 
   return (
     <>
+      <DocBar docs={docs} currentId={currentId} onOpen={openDoc} onNew={newDoc} onDelete={removeDoc} />
       <EditorContent editor={editor} />
       <EmptyState editor={editor} />
       <Outline editor={editor} />
