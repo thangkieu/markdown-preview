@@ -1,7 +1,14 @@
-import { describe, expect, test } from 'vitest'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { render, waitFor } from '@testing-library/react'
 import type { Editor } from '@tiptap/core'
 import { MarkdownEditor } from './MarkdownEditor'
+import { deleteDoc, listDocs } from '../docs/docStore'
+
+// Saved docs persist across tests (autosave); start each test from a clean slate.
+beforeEach(async () => {
+  localStorage.clear()
+  for (const d of await listDocs()) await deleteDoc(d.id)
+})
 
 function paste(el: Element, text: string, html = '') {
   const ev = new Event('paste', { bubbles: true, cancelable: true })
@@ -70,7 +77,7 @@ describe('MarkdownEditor', () => {
     paste(pm, '# Project\n\n![badge](https://x.com/a.svg)\n\nSome text')
     await waitFor(() => {
       expect(container.querySelector('h1')?.textContent).toBe('Project')
-      expect(container.querySelector('img[src]')?.getAttribute('src')).toBe('https://x.com/a.svg')
+      expect(container.querySelector('.ProseMirror img[src]')?.getAttribute('src')).toBe('https://x.com/a.svg')
     })
   })
 
