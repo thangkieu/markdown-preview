@@ -9,6 +9,7 @@ Static, client-only web app. No backend, no database, no network calls.
 - **Paste markdown** and it renders as blocks: headings, lists, task lists, tables, blockquotes, code blocks, images, links, and inline marks (including bold or links wrapping `code`).
 - **Edit in the rendered view.** No separate source pane.
 - **Copy as markdown.** Selecting any part and copying puts markdown on the clipboard (`text/plain`); `text/html` is kept for rich paste targets. Table cell selections copy as markdown tables.
+- **Saved documents.** Edits autosave to your browser's IndexedDB (no server). A bar at the top lets you switch between saved docs, start a **New** one, or **Delete** the current one. The last doc reopens on your next visit. Titles come from the first heading or line. Empty new docs aren't saved.
 - **Floating table of contents** on the right (h1–h3), with click-to-jump and a highlight for the section in view. Hidden when there are no headings and below 1100px wide.
 - **Empty state** with an icon and message, centered on the page.
 
@@ -59,6 +60,7 @@ src/
     extractHeadings.ts        heading list for the outline
     Outline.tsx               floating table of contents
     EmptyState.tsx            centered empty state
+src/docs/                     docStore.ts (IndexedDB), useDocuments.ts (autosave), DocBar.tsx (top bar)
 public/                       favicon, icons, og-image, robots.txt, sitemap.xml, _headers
 scripts/generate-images.mjs   renders PNG icons and the social preview
 docs/superpowers/             design spec and implementation plan
