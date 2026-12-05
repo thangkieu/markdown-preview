@@ -16,6 +16,7 @@ function writeLast(id: string) {
 export function useDocuments(editor: Editor | null) {
   const [docs, setDocs] = useState<DocMeta[]>([])
   const [currentId, setCurrentId] = useState(newDocId)
+  const [savedTick, setSavedTick] = useState(0) // bumps after each successful save
   const currentRef = useRef(currentId)
   const persisted = useRef(new Set<string>())
   const dirty = useRef(false)
@@ -37,6 +38,7 @@ export function useDocuments(editor: Editor | null) {
     try {
       const meta = await putDoc(id, editor.getMarkdown())
       persisted.current.add(id)
+      setSavedTick((t) => t + 1)
       setDocs((prev) => [meta, ...prev.filter((d) => d.id !== id)])
     } catch (err) {
       console.warn('could not save document', err)
@@ -124,5 +126,5 @@ export function useDocuments(editor: Editor | null) {
     }
   }
 
-  return { docs, currentId, isSaved: persisted.current.has(currentId), openDoc, newDoc, removeDoc }
+  return { docs, currentId, savedTick, isSaved: persisted.current.has(currentId), openDoc, newDoc, removeDoc }
 }
