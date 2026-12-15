@@ -10,6 +10,7 @@ Static, client-only web app. No backend, no database, no network calls.
 - **Edit in the rendered view.** No separate source pane.
 - **Copy as markdown.** Selecting any part and copying puts markdown on the clipboard (`text/plain`); `text/html` is kept for rich paste targets. Table cell selections copy as markdown tables.
 - **Saved documents.** Edits autosave to your browser's IndexedDB (no server). A bar at the top lets you switch between saved docs, start a **New** one, or **Delete** the current one. The last doc reopens on your next visit. Titles come from the first heading or line. Empty new docs aren't saved.
+- **Analytics.** Production builds send page views to Google Analytics (GA4, the same property as Where did I put it), with Google signals and ad personalisation off. Your markdown is never sent. Set `VITE_GA_ID` to use another ID, or to an empty value to turn it off.
 - **Floating table of contents** on the right (h1–h3), with click-to-jump and a highlight for the section in view. Hidden when there are no headings and below 1100px wide.
 - **Empty state** with an icon and message, centered on the page.
 
