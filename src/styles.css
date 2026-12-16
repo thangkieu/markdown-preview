@@ -192,3 +192,55 @@ body {
 }
 .saved-toast.visible { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .saved-toast { transition: none; } }
+
+/* Mermaid diagram blocks (```mermaid) */
+.tiptap .mermaid-block {
+  border: 1px solid #e9e9e7;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.mermaid-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 4px 12px;
+  background: #fbfbfa;
+  border-bottom: 1px solid #e9e9e7;
+  font-size: 12px;
+  color: #787774;
+  user-select: none;
+}
+.mermaid-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.mermaid-toggle {
+  font: inherit;
+  font-size: 12px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #e9e9e7;
+  border-radius: 6px;
+  background: #fff;
+  color: #37352f;
+  cursor: pointer;
+}
+.mermaid-toggle:hover { background: rgba(55, 53, 47, 0.06); }
+.mermaid-block.is-editing .mermaid-toggle { background: #37352f; border-color: #37352f; color: #fff; }
+.tiptap .mermaid-block .mermaid-source { margin: 0; border-radius: 0; }
+.mermaid-hint { padding: 6px 12px 0; font-size: 12px; color: #787774; }
+.mermaid-diagram { display: flex; justify-content: center; padding: 20px 16px 24px; overflow-x: auto; }
+.mermaid-diagram:empty { display: none; }
+.mermaid-diagram svg { max-width: 100%; height: auto; }
+.mermaid-error {
+  padding: 12px 16px;
+  background: #fdf6e7;
+  border-top: 1px solid #f1e2bf;
+  color: #7a4a00;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.mermaid-error strong { font-weight: 600; }
+/* Viewing: diagram only. Editing: source, hint, preview. Error: source + message. */
+.mermaid-block:not(.is-editing):not(.has-error) .mermaid-source,
+.mermaid-block:not(.is-editing) .mermaid-hint,
+.mermaid-block:not(.has-error) .mermaid-error,
+.mermaid-block.has-error .mermaid-diagram { display: none; }

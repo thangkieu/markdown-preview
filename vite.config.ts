@@ -12,7 +12,8 @@ export default defineConfig({
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: 'prosemirror', test: /node_modules[\\/](prosemirror-[^\\/]+|@tiptap[\\/]pm|orderedmap|rope-sequence|w3c-keyname)[\\/]/ },
-            { name: 'editor', test: /node_modules[\\/](@tiptap|marked|linkifyjs|tippy\.js|@floating-ui)[^]*/ },
+            // Mermaid's own nested copy of marked stays with Mermaid's lazy chunks.
+            { name: 'editor', test: /^(?!.*node_modules[\\/]mermaid[\\/]).*node_modules[\\/](@tiptap|marked|linkifyjs|tippy\.js|@floating-ui)[^]*/ },
           ],
         },
       },

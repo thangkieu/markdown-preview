@@ -7,6 +7,7 @@ Static, client-only web app. No backend, no database, no network calls.
 ## Features
 
 - **Paste markdown** and it renders as blocks: headings, lists, task lists, tables, blockquotes, code blocks, images, links, and inline marks (including bold or links wrapping `code`).
+- **Mermaid diagrams.** A ` ```mermaid ` code block is drawn as a diagram in one green colour set. **Edit** shows the source above a live preview, and a mistake in the source shows the error with the source kept on screen. The Mermaid library is bundled with the app and loads only when a diagram appears, so diagram text stays in the browser. Copying still gives the original fence.
 - **Edit in the rendered view.** No separate source pane.
 - **Copy as markdown.** Selecting any part and copying puts markdown on the clipboard (`text/plain`); `text/html` is kept for rich paste targets. Table cell selections copy as markdown tables.
 - **Saved documents.** Edits autosave to your browser's IndexedDB (no server). A bar at the top lets you switch between saved docs, start a **New** one, or **Delete** the current one. The last doc reopens on your next visit. Titles come from the first heading or line. Empty new docs aren't saved.
@@ -55,6 +56,8 @@ src/
   editor/
     MarkdownEditor.tsx        editor + paste/copy wiring
     extensions.ts             Tiptap extensions (markdown, tables, tasks, images, ...)
+    mermaidBlock.ts           code block view that draws ```mermaid blocks as diagrams
+    mermaid.ts                lazy Mermaid loader, green theme, render helper
     looksLikeMarkdown.ts      paste heuristics (weak and strong markdown signals)
     isRichHtml.ts             tells structured clipboard HTML from plain-text wrappers
     sliceToMarkdown.ts        selection to markdown serializer used for copy
