@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { Editor } from '@tiptap/core'
 import { MarkdownEditor } from '../editor/MarkdownEditor'
 import { listDocs } from './docStore'
@@ -35,9 +35,10 @@ describe('documents', () => {
     editor.commands.setContent('# Beta', { contentType: 'markdown' })
     await waitFor(async () => expect((await listDocs()).length).toBe(2), { timeout: 3000 })
 
-    const select = screen.getByLabelText('Saved documents') as HTMLSelectElement
-    const alpha = Array.from(select.options).find((o) => o.textContent === 'Alpha')!
-    fireEvent.change(select, { target: { value: alpha.value } })
+    fireEvent.click(screen.getByRole('button', { name: /^Documents:/ }))
+    const popup = await screen.findByRole('dialog', { name: 'Your documents' })
+    fireEvent.click(within(popup).getByText('Alpha'))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     await waitFor(() => expect(editor.getMarkdown()).toContain('first doc'))
 
     vi.spyOn(window, 'confirm').mockReturnValue(true)

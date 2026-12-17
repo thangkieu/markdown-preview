@@ -10,7 +10,7 @@ Static, client-only web app. No backend, no database, no network calls.
 - **Mermaid diagrams.** A ` ```mermaid ` code block is drawn as a diagram in one green colour set. **Edit** shows the source above a live preview, and a mistake in the source shows the error with the source kept on screen. The Mermaid library is bundled with the app and loads only when a diagram appears, so diagram text stays in the browser. Copying still gives the original fence.
 - **Edit in the rendered view.** No separate source pane.
 - **Copy as markdown.** Selecting any part and copying puts markdown on the clipboard (`text/plain`); `text/html` is kept for rich paste targets. Table cell selections copy as markdown tables.
-- **Saved documents.** Edits autosave to your browser's IndexedDB (no server). A bar at the top lets you switch between saved docs, start a **New** one, or **Delete** the current one. The last doc reopens on your next visit. Titles come from the first heading or line. Empty new docs aren't saved.
+- **Saved documents.** Edits autosave to your browser's IndexedDB (no server). A bar at the top lets you start a **New** doc or **Delete** the current one. The button with the open doc's title opens a small popup listing your saved docs, newest first, with when each was last edited and a search box; pick one to switch to it. Esc or a click outside closes it, and the arrow keys move through the list. The last doc reopens on your next visit. Titles come from the first heading or line. Empty new docs aren't saved.
 - **Analytics.** Production builds send page views to Google Analytics (GA4, the same property as Where did I put it), with Google signals and ad personalisation off. Your markdown is never sent. Set `VITE_GA_ID` to use another ID, or to an empty value to turn it off.
 - **Floating table of contents** on the right (h1–h3), with click-to-jump and a highlight for the section in view. Hidden when there are no headings and below 1100px wide.
 - **Empty state** with an icon and message, centered on the page.
@@ -64,7 +64,7 @@ src/
     extractHeadings.ts        heading list for the outline
     Outline.tsx               floating table of contents
     EmptyState.tsx            centered empty state
-src/docs/                     docStore.ts (IndexedDB), useDocuments.ts (autosave), DocBar.tsx (top bar)
+src/docs/                     docStore.ts (IndexedDB), useDocuments.ts (autosave), DocBar.tsx (top bar), DocsMenu.tsx (docs list popup)
 public/                       favicon, icons, og-image, robots.txt, sitemap.xml, _headers
 scripts/generate-images.mjs   renders PNG icons and the social preview
 docs/superpowers/             design spec and implementation plan

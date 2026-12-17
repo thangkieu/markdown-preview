@@ -1,4 +1,5 @@
 import type { DocMeta } from './docStore'
+import { DocsMenu } from './DocsMenu'
 
 interface Props {
   docs: DocMeta[]
@@ -11,7 +12,7 @@ interface Props {
 const icon = { width: 15, height: 15, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': true } as const
 const stroke = { stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
-/** Slim top bar: app icon on the left; document picker, New and Delete on the right. */
+/** Slim top bar: app icon on the left; docs list popup, New and Delete on the right. */
 export function DocBar({ docs, currentId, onOpen, onNew, onDelete }: Props) {
   const saved = docs.some((d) => d.id === currentId)
   const confirmDelete = () => {
@@ -21,16 +22,7 @@ export function DocBar({ docs, currentId, onOpen, onNew, onDelete }: Props) {
     <header className="doc-bar">
       <img className="doc-bar-logo" src="/favicon.svg" alt="Markdown Preview" width="28" height="28" />
       <div className="doc-bar-actions">
-        <select
-          aria-label="Saved documents"
-          value={currentId}
-          onChange={(e) => onOpen(e.target.value)}
-        >
-          {!saved && <option value={currentId}>New document</option>}
-          {docs.map((d) => (
-            <option key={d.id} value={d.id}>{d.title}</option>
-          ))}
-        </select>
+        <DocsMenu docs={docs} currentId={currentId} onOpen={onOpen} />
         <button type="button" onClick={onNew}>
           <svg {...icon}><path d="M8 3v10M3 8h10" {...stroke} /></svg>
           New
