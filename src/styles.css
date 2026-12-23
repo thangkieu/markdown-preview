@@ -35,6 +35,8 @@ body {
   overflow-x: auto;
 }
 .tiptap pre code { background: none; padding: 0; }
+/* Wide tables scroll on their own instead of stretching the page. */
+.tiptap .tableWrapper { overflow-x: auto; }
 .tiptap table { border-collapse: collapse; width: 100%; }
 .tiptap th, .tiptap td {
   border: 1px solid #e9e9e7;
@@ -43,6 +45,7 @@ body {
   vertical-align: top;
 }
 .tiptap th { background: #f7f6f3; font-weight: 600; }
+.tiptap th > p, .tiptap td > p { margin: 0; }
 .tiptap a { color: inherit; text-decoration: underline; text-decoration-color: rgba(55,53,47,.4); }
 .tiptap hr { border: none; border-top: 1px solid #e9e9e7; margin: 1.5em 0; }
 .tiptap li > p,
