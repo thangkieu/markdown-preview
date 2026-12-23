@@ -8,6 +8,7 @@ Static, client-only web app. No backend, no database, no network calls.
 
 - **Paste markdown** and it renders as blocks: headings, lists, task lists, tables, blockquotes, code blocks, images, links, and inline marks (including bold or links wrapping `code`).
 - **Mermaid diagrams.** A ` ```mermaid ` code block is drawn as a diagram in one green colour set. **Edit** shows the source above a live preview, and a mistake in the source shows the error with the source kept on screen. The Mermaid library is bundled with the app and loads only when a diagram appears, so diagram text stays in the browser. Copying still gives the original fence.
+- **Tables.** Paste one, or type it: a header line like `| a | b |`, then `|---|---|` and Enter. Tab moves to the next cell and adds a row at the end. Column alignment (`:---:`) is kept, and wide tables scroll sideways.
 - **Edit in the rendered view.** No separate source pane.
 - **Copy as markdown.** Selecting any part and copying puts markdown on the clipboard (`text/plain`); `text/html` is kept for rich paste targets. Table cell selections copy as markdown tables.
 - **Saved documents.** Edits autosave to your browser's IndexedDB (no server). A bar at the top lets you start a **New** doc or **Delete** the current one. The button with the open doc's title opens a small popup listing your saved docs, newest first, with when each was last edited and a search box; pick one to switch to it. Esc or a click outside closes it, and the arrow keys move through the list. The last doc reopens on your next visit. Titles come from the first heading or line. Empty new docs aren't saved.
@@ -58,6 +59,7 @@ src/
     extensions.ts             Tiptap extensions (markdown, tables, tasks, images, ...)
     mermaidBlock.ts           code block view that draws ```mermaid blocks as diagrams
     mermaid.ts                lazy Mermaid loader, green theme, render helper
+    typedTable.ts             turns a typed header and rule line into a table on Enter
     looksLikeMarkdown.ts      paste heuristics (weak and strong markdown signals)
     isRichHtml.ts             tells structured clipboard HTML from plain-text wrappers
     sliceToMarkdown.ts        selection to markdown serializer used for copy

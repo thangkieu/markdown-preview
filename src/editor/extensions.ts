@@ -7,6 +7,7 @@ import { TableKit } from '@tiptap/extension-table'
 import Code from '@tiptap/extension-code'
 import Image from '@tiptap/extension-image'
 import { MermaidBlock } from './mermaidBlock'
+import { TypedTable } from './typedTable'
 
 export const extensions: Extensions = [
   StarterKit.configure({ link: { openOnClick: false }, code: false }),
@@ -17,6 +18,7 @@ export const extensions: Extensions = [
   TaskList,
   TaskItem.configure({ nested: true }),
   TableKit,
+  TypedTable,
   Image.configure({ inline: true }),
   // Draws ```mermaid code blocks as diagrams; other code blocks are unchanged.
   MermaidBlock,
